@@ -6,7 +6,8 @@ export function Footer() {
   const { categories } = useCatalog();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer className="bg-white">
+      <div className="accent-bar h-1.5" aria-hidden />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2">

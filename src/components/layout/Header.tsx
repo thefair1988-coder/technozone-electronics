@@ -26,6 +26,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="accent-bar h-1.5" aria-hidden />
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
         <button
           type="button"
@@ -80,7 +81,10 @@ export function Header() {
           >
             <ShoppingCart className="h-5 w-5" />
             {totalQuantity > 0 ? (
-              <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-bold text-white">
+              <span
+                key={totalQuantity}
+                className="animate-pop absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-pink-700 px-1 text-xs font-bold text-white"
+              >
                 {totalQuantity}
               </span>
             ) : null}
@@ -94,7 +98,7 @@ export function Header() {
             <Link
               key={category.id}
               to={`/category/${category.slug}`}
-              className="whitespace-nowrap hover:text-brand-700"
+              className="whitespace-nowrap border-b-2 border-transparent py-0.5 transition-colors hover:border-pink-500 hover:text-violet-700"
             >
               {category.name}
             </Link>
