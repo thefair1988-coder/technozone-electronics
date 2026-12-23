@@ -17,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
   const discount = discountPercent(product.price, product.compareAtPrice);
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+    <div className="tilt group flex h-full flex-col overflow-hidden rounded-xl border-2 border-transparent bg-white shadow-md transition duration-300 hover:border-violet-400 hover:shadow-2xl hover:shadow-violet-500/30 motion-safe:hover:-translate-y-2">
       <Link to={`/product/${product.slug}`} className="relative block">
         <CategoryIllustration
           icon={category?.icon ?? "plug"}
@@ -26,7 +26,14 @@ export function ProductCard({ product }: { product: Product }) {
           iconClassName="h-16 w-16"
         />
         <div className="absolute end-2 top-2 flex flex-col gap-1">
-          {discount ? <Badge variant="destructive">{discount}%- הנחה</Badge> : null}
+          {discount ? (
+            <Badge
+              variant="destructive"
+              className="bg-pink-700 px-3 py-1 font-extrabold text-white shadow-lg"
+            >
+              {discount}%- הנחה
+            </Badge>
+          ) : null}
           {!product.inStock ? <Badge variant="secondary">אזל מהמלאי</Badge> : null}
         </div>
       </Link>
@@ -40,7 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-2">
           <div>
-            <p className="text-lg font-bold text-slate-900">{formatPrice(product.price)}</p>
+            <p className="text-xl font-black text-violet-700">{formatPrice(product.price)}</p>
             {product.compareAtPrice ? (
               <p className="text-xs text-slate-400 line-through">
                 {formatPrice(product.compareAtPrice)}
@@ -49,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
           <Button
             size="icon"
-            variant="secondary"
+            className="bg-gradient-to-br from-orange-700 to-pink-700 text-white motion-safe:hover:scale-110"
             disabled={!product.inStock}
             aria-label="הוסף לעגלה"
             onClick={() => {

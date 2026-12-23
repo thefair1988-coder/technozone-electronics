@@ -65,10 +65,275 @@ body {
   animation: fade-up 0.55s ease-out both;
 }
 
+@keyframes gradient-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.45);
+  }
+}
+
+.hero-gradient {
+  background-image: linear-gradient(120deg, #1d4ed8, #6d28d9, #be185d, #c2410c, #1d4ed8);
+  background-size: 300% 300%;
+  animation: gradient-shift 9s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-shine {
+  animation: shine 2.8s ease-in-out infinite;
+}
+.animate-pop {
+  animation: pop 0.45s ease-out;
+}
+
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.accent-bar {
+  background-image: linear-gradient(90deg, #2563eb, #7c3aed, #db2777, #f97316, #fbbf24);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-power-flash,
-  .animate-fade-up {
+  .animate-fade-up,
+  .hero-gradient,
+  .animate-float,
+  .animate-marquee,
+  .animate-shine,
+  .animate-pop {
     animation: none;
+  }
+  .animate-power-flash,
+  .animate-shine {
+    display: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ערכת לילה לדף הבית */
+.theme-night {
+  isolation: isolate;
+  background-color: #070b22;
+}
+.theme-night > header {
+  background-color: rgb(7 11 34 / 0.85);
+  border-color: rgb(255 255 255 / 0.12);
+}
+.theme-night > header nav {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.theme-night > footer {
+  background-color: rgb(7 11 34 / 0.85);
+}
+.theme-night > footer div {
+  border-color: rgb(255 255 255 / 0.12);
+}
+.theme-night > header :is(span, nav a, nav div, button, div.flex-col > a).text-slate-900,
+.theme-night > header :is(.text-slate-600, .text-slate-700),
+.theme-night > header nav a,
+.theme-night > header div.flex-col > a,
+.theme-night > header button {
+  color: #e2e8f0;
+}
+.theme-night > header button:hover,
+.theme-night > header div.flex-col > a:hover {
+  background-color: rgb(255 255 255 / 0.12);
+}
+.theme-night > header nav a:hover {
+  color: #fcd34d;
+}
+.theme-night > footer .text-slate-900 {
+  color: #fff;
+}
+.theme-night > footer .text-slate-500 {
+  color: #cbd5e1;
+}
+.theme-night > footer .text-slate-400 {
+  color: #94a3b8;
+}
+.theme-night > footer a:hover {
+  color: #fcd34d;
+}
+
+.aurora {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 9999px;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.aurora-blue {
+  top: -30vmax;
+  left: -20vmax;
+  background: radial-gradient(closest-side, rgb(37 99 235 / 0.45), transparent);
+}
+.aurora-violet {
+  top: 20vh;
+  right: -35vmax;
+  background: radial-gradient(closest-side, rgb(124 58 237 / 0.45), transparent);
+  animation-delay: -5s;
+}
+.aurora-pink {
+  bottom: -40vmax;
+  left: 10vw;
+  background: radial-gradient(closest-side, rgb(219 39 119 / 0.35), transparent);
+  animation-delay: -10s;
+}
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #fde68a;
+  box-shadow: 0 0 8px 2px #fbbf24;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, -999px) var(--my, -999px),
+    rgb(96 165 250 / 0.28),
+    transparent 70%
+  );
+}
+
+.animate-bolt {
+  opacity: 0;
+  animation: bolt 5s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.glow-ring {
+  background: conic-gradient(from var(--angle), #22d3ee, #a78bfa, #f472b6, #fbbf24, #22d3ee);
+  animation: spin-angle 4s linear infinite;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .theme-night .tilt:hover {
+    transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(14vw, 12vh) scale(1.25);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+@keyframes bolt {
+  0%,
+  86%,
+  100% {
+    opacity: 0;
+  }
+  89% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.2;
+  }
+  95% {
+    opacity: 0.8;
+  }
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+.motion-paused *,
+.motion-paused *::before {
+  animation-play-state: paused !important;
+}
+.motion-paused .tilt:hover {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .spark,
+  .glow-ring,
+  .animate-bolt {
+    animation: none;
+  }
+  .spotlight {
+    display: none;
   }
 }
 
